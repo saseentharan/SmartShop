@@ -1,0 +1,12 @@
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Domain\bin\Debug\net8.0\SmartShop.Domain.deps.json
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Domain\bin\Debug\net8.0\SmartShop.Domain.dll
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Domain\bin\Debug\net8.0\SmartShop.Domain.pdb
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Domain\obj\Debug\net8.0\SmartShop.Domain.csproj.AssemblyReference.cache
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Domain\obj\Debug\net8.0\SmartShop.Domain.GeneratedMSBuildEditorConfig.editorconfig
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Domain\obj\Debug\net8.0\SmartShop.Domain.AssemblyInfoInputs.cache
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Domain\obj\Debug\net8.0\SmartShop.Domain.AssemblyInfo.cs
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Domain\obj\Debug\net8.0\SmartShop.Domain.csproj.CoreCompileInputs.cache
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Domain\obj\Debug\net8.0\SmartShop.Domain.dll
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Domain\obj\Debug\net8.0\refint\SmartShop.Domain.dll
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Domain\obj\Debug\net8.0\SmartShop.Domain.pdb
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Domain\obj\Debug\net8.0\ref\SmartShop.Domain.dll

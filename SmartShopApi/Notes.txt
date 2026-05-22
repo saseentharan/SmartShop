@@ -1,0 +1,243 @@
+Presistence : Migration Related
+Web.api -> Controllers
+Application -> Interface , Service
+Domain -> Enities
+
+
+1. Navigation Property types ? 
+    * Collection Navigation Property  → ICollection<T>  (one-to-many side)
+        Example: Category has ICollection<Products>
+
+    * Reference Navigation Property   → single object   (many-to-one side)
+        Example: Product has Category (not a list)
+
+
+2. Why Need Configuration File?
+
+     * Configuration File is called Fluent Api Configuration it used to for the ef core to understand the how relationsip between table is worked like what is the foreignkey like that , cascade constraints
+
+    * Configuration file is not needed the calss file is enough to understand the relation ship between tables 
+    
+        EF Core has two ways to configure relationships:
+
+        Data Annotations	[ForeignKey], [Required] attributes on the entity class itself
+        Fluent API	Separate configuration file via OnModelCreating
+
+
+    * how ef core knwos foreign key -> ef core find by NavigationPropertyName + id -> this is called convetion
+
+    * if the foreignkey is different name then ef core get confuse so need that time configuration file
+
+3. In Class why need get and setters instead variables ? 
+    Field = direct access ❌  
+    Property = controlled access ✅
+
+ * EF Core requires properties, not plain fields:
+ * if u use variables we can set whatever value
+ * The main purpose we have the control over the poperties that means
+     we can add validtion when user set the value , private set - unable to edit ,  private get - only edit not able to read 
+
+    Eg : 
+    private string name;
+    public string Name
+    {
+        get { return name; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new Exception("Invalid name");
+
+            name = value;
+        }
+    }
+    this way we can add validation
+
+    private string name {get;set;} -- > inside the same class only we able to modify outsied unable to access
+    public string name {get; private set} --> unable to set value
+    public string name {private get; set} -> unable to read outside the class , only able to modify
+
+4.How api host in Local Development (Work Flow)
+
+    F5 pressed
+    ↓
+    launch.json        → "what to run and how"   "preLaunchTask": "build", this key decide which set to execture in tasks.json 
+        ↓
+    tasks.json         → "dotnet build" → produces .dll -> here we mention the which .cs proj file to take build
+        ↓
+    SmartShop.Web.dll  → .NET runtime executes this
+        ↓
+    Program.cs         → YOUR code runs
+        ↓
+    appsettings.json   → config values loaded
+        ↓
+    Services registered → DbContext, JWT, AuthService...
+        ↓
+    Middleware pipeline → Swagger, Auth, Controllers
+        ↓
+    app.Run()          → API is live, waiting for requests
+        ↓
+    Browser opens      → Swagger UI at https://localhost:xxxx/swagger
+
+
+5. how main evn files interconnected.
+
+F5 Pressed
+    │
+    ▼
+┌─────────────┐
+│ launch.json │  ← VS Code reads this FIRST
+└─────────────┘
+    │
+    │ sees "preLaunchTask": "build"
+    ▼
+┌─────────────┐
+│ tasks.json  │  ← runs SECOND (builds the code)
+└─────────────┘
+    │
+    │ dotnet build → produces SmartShop.Web.dll
+    ▼
+┌──────────────────┐
+│   launch.json    │  ← continues, starts the .dll
+└──────────────────┘
+    │
+    │ "program": "SmartShop.Web.dll"
+    │ "cwd": "${workspaceFolder}\\SmartShop.Web"
+    │ "env": { "ASPNETCORE_ENVIRONMENT": "Development" }
+    ▼
+┌───────────────────────┐
+│  launchSettings.json  │  ← .NET runtime reads this
+└───────────────────────┘
+    │
+    │ picks "https" profile
+    │ applicationUrl → https://localhost:7248
+    │ launchBrowser: true, launchUrl: "swagger"
+    ▼
+┌──────────────┐
+│  Program.cs  │  ← YOUR code runs here
+└──────────────┘
+    │
+    │ reads appsettings.json
+    │ registers services, JWT, DbContext
+    │ builds middleware pipeline
+    │ app.Run() → starts listening
+    ▼
+Browser opens → https://localhost:7248/swagger
+
+
+JWT : 
+Refresh Token How it work : From 1st login both will be send jwt token and refresh token.
+once jwt token expired  the server will send 401 unauthorized then ui call the refresh api call to get the new token 
+the refresh token stored in db.
+
+  ├─► Client gets: AccessToken (20 min) + RefreshToken (7 days)
+  │
+  ├─► Client calls API with AccessToken ✅ works
+  ├─► Client calls API with AccessToken ✅ works
+  │
+  │   ⏰ 20 minutes pass... AccessToken expires
+  │
+  ├─► Client calls API ❌ 401 Unauthorized
+  │
+  ├─► Client calls /refresh with RefreshToken
+  │     └─► Server gives new AccessToken + new RefreshToken ✅
+  │
+  ├─► Client calls API with NEW AccessToken ✅ works
+  │
+  │   ⏰ 7 days pass... RefreshToken expires
+  │
+  └─► Client must LOGIN again with email + password
+
+
+  How internally work 
+
+  ┌─────────────────────────────────────────────────────────────┐
+│  STEP 1: Client calls a protected API (e.g. POST /api/auth/logout)
+│          with an EXPIRED access token                       
+└──────────────────────┬──────────────────────────────────────┘
+                       ▼
+┌─────────────────────────────────────────────────────────────┐
+│  STEP 2: ASP.NET Middleware Pipeline (Program.cs line 78)   
+│          app.UseAuthentication()                            
+│                                                             
+│  ► JwtBearerHandler reads the token from the header         
+│  ► Validates using TokenValidationParameters (line 31-40):  
+│     ✅ IssuerSigningKey — matches                           
+│     ✅ ValidIssuer — matches                                
+│     ✅ ValidAudience — matches                              
+│     ❌ ValidateLifetime = true — TOKEN EXPIRED!             
+│     ❌ ClockSkew = TimeSpan.Zero — no grace period          
+│                                                             
+│  ► Middleware STOPS here. Your controller code NEVER runs.  
+│  ► Returns: 401 Unauthorized                                
+└──────────────────────┬──────────────────────────────────────┘
+                       ▼
+┌─────────────────────────────────────────────────────────────┐
+│  STEP 3: Client receives 401                                
+│  ► Client thinks: "My access token expired"                 
+│  ► Client calls POST /api/auth/refresh-token                
+│    with body: { "refreshToken": "a8Kx9f2..." }             
+└──────────────────────┬──────────────────────────────────────┘
+                       ▼
+┌─────────────────────────────────────────────────────────────┐
+│  STEP 4: AuthController.RefreshToken() (line 44-51)         
+│  ► No [Authorize] attribute! So middleware lets it through.  
+│  ► Calls _auth.RefreshTokenAsync(dto)                       
+└──────────────────────┬──────────────────────────────────────┘
+                       ▼
+┌─────────────────────────────────────────────────────────────┐
+│  STEP 5: AuthService.RefreshTokenAsync() (line 87-107)      
+│  ► Queries DB: find user where                              
+│       RefreshToken matches AND                              
+│       RefreshTokenExpiry > DateTime.UtcNow                  
+│  ► If found → generates NEW access + refresh tokens         
+│  ► If NOT found → returns "Invalid or expired refresh token"
+└──────────────────────┬──────────────────────────────────────┘
+                       ▼
+┌─────────────────────────────────────────────────────────────┐
+│  STEP 6: JwtTokenService.GenerateAccessToken()              
+│          JwtTokenService.GenerateRefreshToken()              
+│  ► Creates fresh tokens, saves new refresh token to DB      
+│  ► Returns both to client                                   
+└──────────────────────┬──────────────────────────────────────┘
+                       ▼
+┌─────────────────────────────────────────────────────────────┐
+│  STEP 7: Client stores new tokens                           
+│  ► Retries the original failed API call with new AccessToken
+│  ► Works! ✅                                                
+└─────────────────────────────────────────────────────────────┘
+
+4. we store the password in tabe by hashing manner not encrytion
+
+Encryption	                               Hashing
+Two-way (encrypt ↔ decrypt)	              One-way (hash → no reverse)
+Designed to recover original data	      Designed to never recover original data
+Example: AES, RSA	                      Example: BCrypt, SHA-256
+
+5. when to use update in Ef.
+
+normally if u load the table the ef will track and just call savecahgnes() it will automatiiclly write update query then when u call update mehtod when u recive some value form api
+
+Example : 
+
+// This user object was NOT loaded from the DB — EF doesn't know about it
+var user = new User { Id = 5, RefreshToken = "new_token" };
+_db.Update(user);  // Tells EF: "track this and mark ALL properties as modified"
+await _db.SaveChangesAsync();
+
+if u track it from entity
+
+// Step 1: EF loads the user and starts TRACKING it
+var user = await _db.Users.FirstOrDefaultAsync(u => u.Email == dto.Email);
+// EF snapshot: { RefreshToken = "old_token", ... }
+
+// Step 2: You modify a property
+user.RefreshToken = refreshToken;
+// EF detects: RefreshToken changed from "old_token" to "new_token"
+
+// Step 3: SaveChanges compares current values vs snapshot, generates UPDATE SQL
+await _db.SaveChangesAsync();
+// EF runs: UPDATE Users SET RefreshToken = 'new_token' WHERE Id = @id
+
+
+
+

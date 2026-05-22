@@ -1,0 +1,17 @@
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Application\bin\Debug\net8.0\SmartShop.Application.deps.json
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Application\bin\Debug\net8.0\SmartShop.Application.dll
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Application\bin\Debug\net8.0\SmartShop.Application.pdb
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Application\bin\Debug\net8.0\SmartShop.Domain.dll
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Application\bin\Debug\net8.0\SmartShop.Persistence.dll
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Application\bin\Debug\net8.0\SmartShop.Domain.pdb
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Application\bin\Debug\net8.0\SmartShop.Persistence.pdb
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Application\obj\Debug\net8.0\SmartShop.Application.csproj.AssemblyReference.cache
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Application\obj\Debug\net8.0\SmartShop.Application.GeneratedMSBuildEditorConfig.editorconfig
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Application\obj\Debug\net8.0\SmartShop.Application.AssemblyInfoInputs.cache
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Application\obj\Debug\net8.0\SmartShop.Application.AssemblyInfo.cs
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Application\obj\Debug\net8.0\SmartShop.Application.csproj.CoreCompileInputs.cache
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Application\obj\Debug\net8.0\SmartSho.6133C05A.Up2Date
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Application\obj\Debug\net8.0\SmartShop.Application.dll
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Application\obj\Debug\net8.0\refint\SmartShop.Application.dll
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Application\obj\Debug\net8.0\SmartShop.Application.pdb
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Application\obj\Debug\net8.0\ref\SmartShop.Application.dll

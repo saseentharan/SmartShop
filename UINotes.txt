@@ -1,0 +1,12 @@
+Node.js	
+JavaScript runtime engine	
+Runs JavaScript code outside the browser	
+
+
+NPM
+Package manager for JavaScript
+Installs, manages, and shares libraries/packages
+
+to run the coammands need node.js 
+install angular  : npm install @angular/cli  --> it generate node modules
+to create project : npx ng new SmartShopUI --routing --style=scss --standalone

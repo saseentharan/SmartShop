@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "ShmCoy6YhW/XEojupdyoAmkY4JCt12Q3vf6e6px8GsQ=",
+  "Source": "SmartShop.Web",
+  "BasePath": "_content/SmartShop.Web",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

@@ -1,0 +1,17 @@
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Persistence\obj\Debug\net8.0\SmartShop.Persistence.csproj.AssemblyReference.cache
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Persistence\obj\Debug\net8.0\SmartShop.Persistence.GeneratedMSBuildEditorConfig.editorconfig
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Persistence\obj\Debug\net8.0\SmartShop.Persistence.AssemblyInfoInputs.cache
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Persistence\obj\Debug\net8.0\SmartShop.Persistence.AssemblyInfo.cs
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Persistence\obj\Debug\net8.0\SmartShop.Persistence.csproj.CoreCompileInputs.cache
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Persistence\bin\Debug\net8.0\SmartShop.Persistence.deps.json
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Persistence\bin\Debug\net8.0\SmartShop.Persistence.runtimeconfig.json
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Persistence\bin\Debug\net8.0\SmartShop.Persistence.dll
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Persistence\bin\Debug\net8.0\SmartShop.Persistence.pdb
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Persistence\bin\Debug\net8.0\SmartShop.Domain.dll
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Persistence\bin\Debug\net8.0\SmartShop.Domain.pdb
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Persistence\obj\Debug\net8.0\SmartSho.59D9EA5A.Up2Date
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Persistence\obj\Debug\net8.0\SmartShop.Persistence.dll
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Persistence\obj\Debug\net8.0\refint\SmartShop.Persistence.dll
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Persistence\obj\Debug\net8.0\SmartShop.Persistence.pdb
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Persistence\obj\Debug\net8.0\SmartShop.Persistence.genruntimeconfig.cache
+E:\Backup\Project\SmartShop\SmartShopApi\SmartShop.Persistence\obj\Debug\net8.0\ref\SmartShop.Persistence.dll
